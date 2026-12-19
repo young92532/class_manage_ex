@@ -4,6 +4,6 @@
   "description": "하루 10분, 게임처럼 끝내는 초등 6학년(예비 중1) 영어단어 암기 서비스",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#6366f1"
+  "background_color": "#f4f7fb",
+  "theme_color": "#4f46e5"
 }

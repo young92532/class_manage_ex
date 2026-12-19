@@ -281,7 +281,7 @@ function renderReview() {
                         <div style="font-weight:800; font-size:16px;">
                           ${w.word}
                           <span class="muted" style="font-size:12px; font-weight:500;">(${w.pos})</span>
-                          ${wrongs > 0 ? `<span class="badge" style="background:var(--danger-soft); color:#fca5a5; margin-left:4px;">오답 ${wrongs}</span>` : ''}
+                          ${wrongs > 0 ? `<span class="badge" style="background:var(--danger-soft); color:var(--danger); margin-left:4px;">오답 ${wrongs}</span>` : ''}
                         </div>
                         <div class="muted" style="font-size:13px;">${w.meaning}</div>
                       </div>
@@ -436,7 +436,7 @@ function renderReport() {
         </div>
         <div style="display:flex; gap:10px; margin-top:6px;">
           <button class="btn btn-secondary" id="btn-retake-test" style="flex:1;">레벨 테스트 다시 보기</button>
-          <button class="btn btn-outline" id="btn-reset-data" style="color:#fca5a5;">학습 기록 초기화</button>
+          <button class="btn btn-outline" id="btn-reset-data" style="color:var(--danger);">학습 기록 초기화</button>
         </div>
       </div>
     </section>
@@ -646,7 +646,7 @@ function renderStep3Spelling(w) {
             .map((_, i) => `<div class="letter-slot">${picked[i] ? picked[i].ch : ''}</div>`)
             .join('')}
         </div>
-        ${feedback ? `<div style="font-size:14px; font-weight:700; color:${feedback === '정답!' ? '#34d399' : '#fca5a5'};">${feedback}</div>` : ''}
+        ${feedback ? `<div style="font-size:14px; font-weight:700; color:${feedback === '정답!' ? 'var(--success)' : 'var(--danger)'};">${feedback}</div>` : ''}
         <div class="letter-tiles">
           ${letters
             .map((item) => {
