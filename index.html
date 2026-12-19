@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>워드퀘스트 6 — 초등 6학년 영단어 마스터</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <span class="brand-logo">⚔️</span>
+        <div>
+          <h1 class="brand-title">워드퀘스트 6</h1>
+          <p class="brand-sub">초6 · 예비 중1 영단어</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill streak" title="연속 학습일">
+          <span>🔥</span>
+          <span id="hdr-streak">0일</span>
+        </div>
+        <div class="stat-pill xp" title="레벨 및 경험치">
+          <span>⭐</span>
+          <span id="hdr-level">Lv.1</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content">
+      <!-- Views are rendered dynamically by app.js -->
+    </main>
+
+    <!-- Bottom / Desktop Navigation -->
+    <nav class="bottom-nav" aria-label="주 메뉴">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">홈</span>
+      </button>
+      <button class="nav-btn" data-tab="decks">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">단어장</span>
+      </button>
+      <button class="nav-btn" data-tab="review">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">오답·사전</span>
+      </button>
+      <button class="nav-btn" data-tab="report">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">리포트</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-screen Learning Player Modal -->
+  <div id="player-overlay" class="player-overlay hidden" role="dialog" aria-modal="true">
+    <div class="player-container">
+      <div class="player-topbar">
+        <button id="player-close" class="icon-btn" aria-label="학습 종료">✕</button>
+        <div class="player-progress-wrap">
+          <div class="player-step-badge" id="player-step-badge">1단계 · 보고 듣기</div>
+          <div class="progress-bar">
+            <div id="player-progress-fill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div id="player-counter" class="player-counter">1 / 10</div>
+      </div>
+
+      <div id="player-stage" class="player-stage">
+        <!-- Dynamic step content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding / Level Test Modal -->
+  <div id="onboarding-overlay" class="player-overlay hidden" role="dialog" aria-modal="true">
+    <div class="player-container onboarding-box" id="onboarding-stage">
+      <!-- Dynamic onboarding content -->
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script defer src="./data/words.js"></script>
+  <script defer src="./tts.js"></script>
+  <script defer src="./store.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>
